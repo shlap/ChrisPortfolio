@@ -324,8 +324,8 @@ footer{text-align:center;padding:2rem 1.5rem 3rem;color:var(--muted);font-size:.
 <footer>© 2026 Christopher Park</footer>
 
 <script>
-/* EMBEDDED PICTURES: pictures stored inside this file. The key is the file name used elsewhere. */
-
+/* EMBEDDED PICTURES: leave this line as it is. Your pictures load from the "images" folder. */
+var IMG={};
 </script>
 <script>
 /* =====================================================================
@@ -348,9 +348,8 @@ footer{text-align:center;padding:2rem 1.5rem 3rem;color:var(--muted);font-size:.
    Tip: avoid apostrophes inside the quoted text, or type them as \' instead.
    Every line in a list ends with a comma except the last one is allowed to have one too.
    ===================================================================== */
-/* EDIT: file name of the banner picture at the top of the page.
-   It can be a file in the images folder, or an entry you pasted into EMBEDDED PICTURES above. */
-var BANNER="banner.jpg";
+/* EDIT: file name of the banner picture at the top of the page (a file in the images folder). */
+var BANNER="burger.jpg";
 
 var PROJECTS=[
 
@@ -431,7 +430,7 @@ var PROJECTS=[
     sections:[],
     pictures:[
       {img:"chamber.jpg",   caption:"Fatigue Life from FEA"},
-      {img:"chamber-1.jpg", caption:"Lumped Capcitance Analysis Results from Matlab"},
+      {img:"chamber-1.jpg", caption:"Lumped Capacitance Analysis Results from Matlab"},
       {img:"chamber-2.jpg", caption:"Deformation Solution from FEA"}
     ],
     docs:[
@@ -445,7 +444,7 @@ var PROJECTS=[
 /* ===== Nothing below here needs editing: it builds the project pages and the picture viewer ===== */
 (function(){
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
-  function path(f){return IMG[f]?IMG[f]:(f.indexOf("/")<0?"images/"+f:f);}
+  function path(f){return (typeof IMG!=="undefined"&&IMG[f])?IMG[f]:(f.indexOf("/")<0?"images/"+f:f);}
   function bgi(f){return "url('"+path(f)+"')";}
   function norm(g){return typeof g==="string"?{img:g,caption:""}:g;}
 
