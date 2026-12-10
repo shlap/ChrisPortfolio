@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christopher Park | Portfolio</title>
+<meta name="claude:search" content="A minimalist white personal portfolio for a mechanical engineering student. It has a header with navigation, then centered sections for summary, education, experience, skills, involvement, a project gallery with image previews, individual project pages, about and contact. Similar to a clean one-page personal website.">
+<!-- FONTS: this link loads the fonts. If you change fonts, replace it (see FONT SETTINGS in the style block) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   COLOR THEME  (change colors here, nothing else needed)
+   The page is always light. There is no dark mode.
+   ===================================================== */
+:root{
+  color-scheme:light;
+  --bg:#ebeae8;        /* page background (light grey) */
+  --ink:#000000;       /* main text and headings */
+  --muted:#434a4f;     /* grey secondary text */
+  --line:#b3b0ac;      /* divider lines (make darker or lighter here) */
+  --accent:#c99a00;    /* hover and active link color */
+  --bar:#111111;       /* top bar background */
+  --bar-text:#ffffff;  /* top bar link color */
+  --bar-accent:#daaa00;/* top bar hover and active color (Purdue gold) */
+  --thumb:#dcdad7;     /* grey box shown behind project images */
+  --hero-fallback:#ebeae8;                /* header color when there is no banner picture */
+  --hero-overlay:rgba(235,234,232,.45);    /* tint over the banner picture (lower .45 to show more photo, raise it to fade the photo) */
+
+  /* =====================================================
+     FONT SETTINGS  (change fonts and sizes here)
+     1) Choose fonts at https://fonts.google.com and replace the
+        <link href="https://fonts.googleapis.com/css2..."> near the top of this file
+        with the link Google gives you.
+     2) Type the exact font names below.
+     --head = headings, labels and the top bar.   --body = paragraph text.
+     Pairs that work well (head + body):
+        Playfair Display + Source Sans 3
+        Oswald + Roboto
+        Space Grotesk + Inter
+        Merriweather + Open Sans
+     ===================================================== */
+  --head:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --body:"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  --size-body:1.0625rem;                    /* paragraph text size */
+  --size-h2:2.5rem;                         /* section headings (Education, Projects...) */
+  --size-name:clamp(3rem,10vw,5.75rem);     /* your name in the banner */
+
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* Ready-made accent options. Replace --accent above with one of these:
+   blue #1f5fbf   green #2a8a57   purple #7a4fd1   orange #e07a1f   */
+
+/* =====================================================
+   LAYOUT (usually no need to edit below this line)
+   ===================================================== */
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(4rem + env(safe-area-inset-top,0px));background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--size-body)/1.7 var(--body)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Header */
+.hero{
+  position:relative;min-height:68vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--ink);padding:6rem 1.5rem 4rem;
+  background:linear-gradient(var(--hero-overlay),var(--hero-overlay)),url("images/banner.jpg") center/cover no-repeat,var(--hero-fallback);
+  border-bottom:1px solid var(--line);
+}
+/* Top navigation bar: always visible at the top while you scroll.
+   Its colors are --bar, --bar-text and --bar-accent in the color theme above. */
+body{padding-top:3.5rem}
+.side{position:fixed;top:0;left:0;right:0;height:calc(3.5rem + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) clamp(.75rem,3vw,2.5rem) 0;background:var(--bar);display:flex;align-items:center;z-index:10}
+.side ul{list-style:none;margin:0 auto;padding:0;display:flex;gap:clamp(1rem,2.5vw,2rem);white-space:nowrap;overflow-x:auto;max-width:100%;font:500 .95rem var(--head)}
+.side a{color:var(--bar-text);text-decoration:none}
+.side a:hover,.side a.on{color:var(--bar-accent)}
+.hero .kicker{font:700 1.1rem var(--head);margin:0 0 .75rem}
+.hero h1{font:700 var(--size-name)/1.02 var(--head);letter-spacing:-.02em;margin:0}
+
+/* Sections */
+section{padding:4.5rem 1.5rem;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.inner{max-width:54rem;margin:0 auto}
+h2{font:700 var(--size-h2)/1.15 var(--head);text-align:center;margin:0 0 1.5rem;letter-spacing:-.01em}
+h3{font:700 1.15rem/1.3 var(--head);margin:0 0 .25rem}
+.center{text-align:center;max-width:40rem;margin:0 auto}
+.muted{color:var(--muted);font-size:.95rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 3rem}
+.item{margin:0 0 1.5rem}
+.item p{margin:.25rem 0 0}
+.label{font:700 1.15rem var(--head);margin:0 0 1rem}
+ul.plain{margin:0;padding-left:1.1rem}
+ul.plain li{margin:.25rem 0}
+
+/* Project gallery (clickable cards with image previews) */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.card{display:block;text-decoration:none;color:inherit}
+.thumb{aspect-ratio:16/10;background-color:var(--thumb);background-size:cover;background-position:center;border:1px solid var(--line);border-radius:.5rem;transition:border-color .15s}
+.card h3{margin-top:.9rem}
+.card p{margin:.2rem 0 0}
+.card .more{display:inline-block;margin-top:.4rem;font:500 .95rem var(--head);border-bottom:2px solid transparent}
+.card:hover .thumb,.card:focus-visible .thumb{border-color:var(--accent)}
+.card:hover .more,.card:focus-visible .more{border-color:var(--accent)}
+
+/* Individual project sections */
+/* PROJECT PAGES: clicking a card hides the banner and every other section, and shows only that project */
+.detail{display:none}
+.detail:target{display:block}
+body:has(.detail:target) .hero,
+body:has(.detail:target) main > section{display:none}
+.detail .inner{max-width:62rem}
+.detail .thumb{aspect-ratio:16/10;margin:0 0 2rem}
+.detail h3{font-size:1.4rem;margin:2.25rem 0 .5rem}
+/* Picture viewer with arrows and captions */
+.stage{position:relative;aspect-ratio:16/10;background:var(--thumb);border:1px solid var(--line);border-radius:.5rem;overflow:hidden}
+.slide{position:absolute;inset:0;background-size:contain;background-position:center;background-repeat:no-repeat}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border:0;border-radius:50%;background:var(--bar);color:var(--bar-text);font:700 1.6rem/1 var(--head);cursor:pointer;opacity:.85}
+.arrow:hover,.arrow:focus-visible{background:var(--bar-accent);color:#000;opacity:1}
+.arrow.prev{left:.75rem}
+.arrow.next{right:.75rem}
+.caption{text-align:center;margin:.9rem 0 .2rem;min-height:1.7em}
+.count{text-align:center;margin:0}
+.strip{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.strip button{width:4.5rem;aspect-ratio:4/3;border:2px solid transparent;border-radius:.3rem;padding:0;background-color:var(--thumb);background-size:cover;background-position:center;cursor:pointer}
+.strip button.on{border-color:var(--accent)}
+.single .arrow,.single .strip,.single .count{display:none}
+.docs{list-style:none;margin:.5rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.docs a{display:inline-block;padding:.5rem 1rem;border:2px solid var(--ink);border-radius:.4rem;font:500 .95rem var(--head);text-decoration:none}
+.docs a:hover{border-color:var(--accent);color:var(--accent)}
+.detail p{margin:.5rem 0}
+.detail h2{margin-bottom:.5rem}
+.back{display:inline-block;margin-bottom:1.5rem;font:500 .95rem var(--head);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-color:var(--accent)}
+
+.contact a.link{font:500 1.15rem var(--head);display:block;margin:.4rem auto;text-decoration:none;border-bottom:2px solid transparent;width:max-content}
+.contact a.link:hover{border-color:var(--accent)}
+footer{text-align:center;padding:2rem 1.5rem 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:700px){
+  .cols,.gallery{grid-template-columns:1fr}
+  h2{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     QUICK EDIT GUIDE: search this file for the word EDIT to find everything you can change.
+     - Colors ........ top of the <style> block, under COLOR THEME
+     - Fonts ......... top of the <style> block, under FONT SETTINGS
+     - Name, text, schools, jobs, skills, contact .... the sections below, each marked EDIT
+     - Projects: pictures, captions, text, links ..... the PROJECTS list in the script at the very bottom
+     - Banner picture ... save images/banner.jpg next to this file
+     - Order of sections ... cut and paste whole sections inside <main>, then reorder the top bar links
+     ===================================================================== -->
+
+<!-- ================= HEADER ================= EDIT: your name and the small line above it are below -->
+<!-- Top navigation bar. Each href must match a section id below. Add or remove links here. -->
+<nav class="side" aria-label="Main">
+  <ul>
+    <li><a class="on" href="#home">Home</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#involvement">Involvement</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <p class="kicker">Mechanical Engineering Portfolio</p>
+  <h1>Christopher Park</h1>
+</header>
+
+<!-- HOW TO MOVE SECTIONS: every section below is one block from its "=====" comment line to its closing </section>.
+     Cut a whole block and paste it somewhere else inside <main> to change the order on the page.
+     Then reorder the matching links in the top bar. Keep the Projects gallery above the four project sections. -->
+<main>
+
+  <!-- ================= SUMMARY ================= EDIT: change the sentence below -->
+  <section id="summary">
+    <div class="inner">
+      <h2>Summary</h2>
+      <p class="center">I’m a first-year mechanical engineering student at Purdue with a minor in electrical engineering.</p>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= EDIT: change schools, dates and notes below (copy an item to add one) -->
+  <section id="education">
+    <div class="inner">
+      <h2>Education</h2>
+      <!-- Copy an .item block to add another school -->
+      <div class="cols">
+        <div class="item"><h3>Purdue University</h3><p class="muted">Aug 2026 to May 2030</p><p>B.S. Mechanical Engineering, minor in Electrical Engineering</p></div>
+        <div class="item"><h3>Rose-Hulman Institute of Technology</h3><p class="muted">Sep 2025 to May 2026</p><p>Calculus 3 and introductory computer science</p></div>
+        <div class="item"><h3>Terre Haute North High School</h3><p class="muted">Aug 2022 to May 2026</p><p>Valedictorian, 4.0 unweighted, Core 40 Diploma</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= EDIT: change jobs below (copy an item to add one) -->
+  <section id="experience">
+    <div class="inner">
+      <h2>Experience</h2>
+      <!-- Copy an .item block to add another job -->
+      <div class="cols">
+        <div class="item"><h3>Student Worker, Branum Innovation Center</h3><p class="muted">Rose-Hulman, May 2025 to May 2026</p><p>Trained in the machine, wood and weld shops. Processed requests for the 3D print farm and helped with summer camp fabrication.</p></div>
+        <div class="item"><h3>Golf Caddy</h3><p class="muted">Terre Haute Country Club, Apr 2023 to Apr 2025</p><p>Carried bags and cleaned equipment while following course rules and etiquette.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= EDIT: change the lists below -->
+  <section id="skills">
+    <div class="inner">
+      <h2>Skills</h2>
+      <div class="cols">
+        <div>
+          <p class="label">Software</p>
+          <ul class="plain"><li>OnShape</li><li>MATLAB</li><li>Java</li><li>Microsoft Office</li><li>ANSYS FEA</li></ul>
+        </div>
+        <div>
+          <p class="label">Fabrication</p>
+          <ul class="plain"><li>Mills and lathes</li><li>3D printing</li><li>Machine, wood and weld shops</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INVOLVEMENT ================= EDIT: change the lists below -->
+  <section id="involvement">
+    <div class="inner">
+      <h2>Involvement</h2>
+      <div class="cols">
+        <div>
+          <p class="label">Teams and competitions</p>
+          <ul class="plain">
+            <li>Purdue Space Program, Liquids (Condor Test Cell), 2026 to present</li>
+            <li>Purdue Space Program, Pathfinder, 2026 to present</li>
+            <li>First Robotics Competition - Team 5188, 2022 to 2026</li>
+            <li>International Science and Engineering Fair, 2025 and 2026</li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Honors and interests</p>
+          <ul class="plain">
+            <li>Valedictorian, Terre Haute North High School</li>
+            <li>Cello, 2021 to present</li>
+            <li>Running, reading, music</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS (cards) =================
+       EDIT: each card links to a project page (href must match, for example href="#project-frc" uses id "frc").
+       The card picture is the FIRST picture of that project in the PROJECTS list at the bottom of this file.
+       To change a card title or the grey line under it, edit the text inside the card.
+       To add a project: copy a whole card, then copy an entry in the PROJECTS list and give both the same id. -->
+  <section id="projects">
+    <div class="inner">
+      <h2>Projects</h2>
+      <div class="gallery">
+
+        <a class="card" href="#project-ferrofluid">
+          <div class="thumb" role="img" aria-label="Ferrofluid bearing test rig" data-project="ferrofluid"></div>
+          <h3>Ferrofluid Lubricated Bearings</h3>
+          <p class="muted">International Science and Engineering Fair, Arizona, 2026</p>
+          <span class="more">View project</span>
+        </a>
+
+        <a class="card" href="#project-hearing-aid">
+          <div class="thumb" role="img" aria-label="Hearing aid glasses" data-project="hearing-aid"></div>
+          <h3>Hearing Aid Glasses</h3>
+          <p class="muted">International Science and Engineering Fair, Ohio, 2025</p>
+          <span class="more">View project</span>
+        </a>
+
+        <a class="card" href="#project-frc">
+          <div class="thumb" role="img" aria-label="FIRST Robotics Competition robot" data-project="frc"></div>
+          <h3>FIRST Robotics Competition Robot</h3>
+          <p class="muted">Team 5188, Code and Integration lead</p>
+          <span class="more">View project</span>
+        </a>
+
+        <a class="card" href="#project-chamber">
+          <div class="thumb" role="img" aria-label="Rocket chamber analysis" data-project="chamber"></div>
+          <h3>Rocket Chamber Mass Optimization</h3>
+          <p class="muted">Purdue Space Program Liquids, 2026 to present</p>
+          <span class="more">View project</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECT PAGES =================
+       These pages are built automatically from the PROJECTS list in the script at the bottom of this file.
+       Edit that list to add pictures, text and documentation links. -->
+  <div id="project-pages"></div>
+
+  <!-- ================= ABOUT ================= EDIT: change the paragraph below -->
+  <section id="about">
+    <div class="inner">
+      <h2>About</h2>
+      <p class="center">I’m from Terre Haute, Indiana. I spent my senior year summer at Rose-Hulman working in the Branum Innovation Center machine shop before moving to Purdue and joining the Purdue Space Program. Outside of engineering I play cello, run and read.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= EDIT: change your email and links below -->
+  <section id="contact" class="contact">
+    <div class="inner" style="text-align:center">
+      <h2>Contact</h2>
+      <a class="link" href="mailto:Chrispy1729@gmail.com">Chrispy1729@gmail.com</a>
+      <a class="link" href="https://www.linkedin.com/in/christopher-park-8a5907304/">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Christopher Park</footer>
+
+<script>
+/* EMBEDDED PICTURES: pictures stored inside this file. The key is the file name used elsewhere. */
+
+</script>
+<script>
+/* =====================================================================
+   PROJECTS LIST  (EDIT: this is where you change everything on the project pages)
+
+   For each project:
+   - id        must match the card link, for example card href="#project-frc" uses id "frc"
+   - title     the big heading on the project page and card
+   - meta      the grey line under the heading (event, dates, team)
+   - overview  paragraphs of text. Add as many lines as you want, each in quotes, with a comma between.
+   - sections  optional extra headings with paragraphs (see the example in the first project)
+   - pictures  the picture slideshow. The FIRST picture is also the cover on the card.
+               Each picture is:   {img:"file-name.jpg", caption:"Text shown under the picture"}
+               Leave caption:"" for no caption. Add or delete lines freely.
+               Picture files go in the "images" folder next to this HTML file.
+   - docs      buttons to your documentation: {label:"Button text", url:"docs/file.pdf"}
+               url can be a file in a "docs" folder or a full web address like https://github.com/you/repo
+   - tools     the grey "Tools:" line at the bottom
+
+   Tip: avoid apostrophes inside the quoted text, or type them as \' instead.
+   Every line in a list ends with a comma except the last one is allowed to have one too.
+   ===================================================================== */
+/* EDIT: file name of the banner picture at the top of the page.
+   It can be a file in the images folder, or an entry you pasted into EMBEDDED PICTURES above. */
+var BANNER="banner.jpg";
+
+var PROJECTS=[
+
+  {
+    id:"ferrofluid",
+    title:"Ferrofluid Lubricated Bearings",
+    meta:"International Science and Engineering Fair, Arizona, 2026",
+    overview:[
+      "Built bearings that use ferrofluid as a lubricant and measured its effect on friction.",
+      "I modeled and built a test rig to collect data, then analyzed over 80,000 data points over a large number of trials and setups."
+    ],
+    sections:[
+      /* EDIT: remove the slashes and stars around this line to add a headed section
+      {heading:"Test rig design", text:["First paragraph.","Second paragraph."]},
+      */
+    ],
+    pictures:[
+      {img:"ferrofluid.jpg",   caption:"Section view of the test rig in OnShape"},
+      {img:"ferrofluid-1.jpg", caption:"Section view of the finalized bearing design"},
+      {img:"ferrofluid-2.jpg", caption:"Bearing drawing"},
+      {img:"ferrofluid-3.jpg", caption:"ISEF poster"}
+    ],
+    docs:[
+      {label:"Project Abstract", url:"https://abstracts.societyforscience.org/Home/FullAbstract?Category=Any%20Category&FinalistLastName=park&IsGetAllAbstracts=True&FairCountry=Any%20Country&FairState=Any%20State&KeywordOrPhrase=ferrofluid&SelectedIsefYears%5B0%5D=0&projectId=28581"},
+      {label:"Raw data (Excel)",     url:"docs/ferrofluid-data.xlsx"}
+    ],
+    tools:"OnShape, MATLAB, Excel, 3D printing"
+  },
+
+  {
+    id:"hearing-aid",
+    title:"Hearing Aid Glasses",
+    meta:"International Science and Engineering Fair, Ohio, 2025",
+    overview:[
+      "Designed discreet hearing aids in glasses that warn the wearer of any potentially dangerous noises nearby."
+    ],
+    sections:[],
+    pictures:[
+      {img:"hearing-aid.jpg",   caption:"CAD Model of Glasses"},
+      {img:"hearing-aid-1.jpg", caption:"ISEF Poster"},
+      {img:"hearing-aid-2.jpg", caption:""},
+      {img:"hearing-aid-3.jpg", caption:""}
+    ],
+    docs:[
+      {label:"Project Abstract", url:"https://abstracts.societyforscience.org/Home/FullAbstract?Category=Any%20Category&FinalistLastName=park&IsGetAllAbstracts=True&FairCountry=Any%20Country&FairState=Any%20State&KeywordOrPhrase=glasses&SelectedIsefYears%5B0%5D=0&projectId=27377"}
+    ],
+    tools:"OnShape, Java, 3D printing"
+  },
+
+  {
+    id:"frc",
+    title:"FIRST Robotics Competition Robot",
+    meta:"Team 5188, Code and Integration lead, 2022 to 2026",
+    overview:[
+      "Wrote every autonomous routine, machined about half of the custom parts in 2026, and committed over 30,000 lines of code (lifetime)."
+    ],
+    sections:[],
+    pictures:[
+      {img:"frc.jpg",   caption:"2026 Robot, Delta"},
+      {img:"frc-1.jpg", caption:"2025 Robot, Trilobyte"},
+      {img:"frc-2.jpg", caption:"Team Photo, 2025"},
+      {img:"frc-3.jpg", caption:""}
+    ],
+    docs:[
+      {label:"2025 Robot Performing Auto", url:"docs/frc-documentation.pdf"}
+    ],
+    tools:"Java, Mills, Lathes, OnShape"
+  },
+
+  {
+    id:"chamber",
+    title:"Rocket Chamber Mass Optimization",
+    meta:"Purdue Space Program Liquids, 2026 to present",
+    overview:[
+      "A MATLAB script that sizes a rocket engine chamber wall along its contour. It checks thermal limits and computes hoop, radial, axial and von Mises stress.",
+      "I also ran FEA simulations to determine life cycle and margin of safety and made slides for a portion of the chamber CDR."
+    ],
+    sections:[],
+    pictures:[
+      {img:"chamber.jpg",   caption:"Fatigue Life from FEA"},
+      {img:"chamber-1.jpg", caption:"Lumped Capcitance Analysis Results from Matlab"},
+      {img:"chamber-2.jpg", caption:"Deformation Solution from FEA"}
+    ],
+    docs:[
+      {label:"CDR Slides Owned by Me", url:"docs/chamber-analysis.m"}
+    ],
+    tools:"MATLAB, ANSYS FEA, NX"
+  }
+
+];
+
+/* ===== Nothing below here needs editing: it builds the project pages and the picture viewer ===== */
+(function(){
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+  function path(f){return IMG[f]?IMG[f]:(f.indexOf("/")<0?"images/"+f:f);}
+  function bgi(f){return "url('"+path(f)+"')";}
+  function norm(g){return typeof g==="string"?{img:g,caption:""}:g;}
+
+  var out="";
+  PROJECTS.forEach(function(p){
+    var pics=(p.pictures||[]).map(norm);
+    var h='<section id="project-'+p.id+'" class="detail"><div class="inner">';
+    h+='<a class="back" href="#projects">Back to projects</a>';
+    h+='<h2>'+esc(p.title)+'</h2><p class="muted center">'+esc(p.meta)+'</p>';
+    if(pics.length){
+      h+='<div class="viewer'+(pics.length<2?' single':'')+'" data-id="'+p.id+'">';
+      h+='<div class="stage"><div class="slide" role="img"></div>';
+      h+='<button type="button" class="arrow prev" aria-label="Previous picture">&#8249;</button>';
+      h+='<button type="button" class="arrow next" aria-label="Next picture">&#8250;</button></div>';
+      h+='<p class="caption"></p><p class="count muted"></p><div class="strip">';
+      pics.forEach(function(g,k){h+='<button type="button" aria-label="Show picture '+(k+1)+'"></button>';});
+      h+='</div></div>';
+    }
+    (p.overview||[]).forEach(function(t){h+='<p>'+esc(t)+'</p>';});
+    (p.sections||[]).forEach(function(s){h+='<h3>'+esc(s.heading)+'</h3>';(s.text||[]).forEach(function(t){h+='<p>'+esc(t)+'</p>';});});
+    if(p.docs&&p.docs.length){
+      h+='<h3>Documentation/Extra Stuff</h3><ul class="docs">';
+      p.docs.forEach(function(d){h+='<li><a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.label)+'</a></li>';});
+      h+='</ul>';
+    }
+    if(p.tools){h+='<p class="muted">Tools: '+esc(p.tools)+'</p>';}
+    h+='<a class="back" href="#projects" style="margin-top:2rem">Back to projects</a></div></section>';
+    out+=h;
+  });
+  document.getElementById("project-pages").innerHTML=out;
+
+  /* picture viewers */
+  PROJECTS.forEach(function(p){
+    var pics=(p.pictures||[]).map(norm);
+    var v=document.querySelector('.viewer[data-id="'+p.id+'"]');
+    if(!v){return;}
+    var slide=v.querySelector(".slide"),cap=v.querySelector(".caption"),cnt=v.querySelector(".count");
+    var btns=[].slice.call(v.querySelectorAll(".strip button")),i=0;
+    btns.forEach(function(b,k){b.style.backgroundImage=bgi(pics[k].img);b.onclick=function(){show(k);};});
+    function show(n){
+      i=(n+pics.length)%pics.length;
+      slide.style.backgroundImage=bgi(pics[i].img);
+      slide.setAttribute("aria-label",pics[i].caption||p.title);
+      cap.textContent=pics[i].caption||"";
+      cnt.textContent=(i+1)+" / "+pics.length;
+      btns.forEach(function(b,k){b.classList.toggle("on",k===i);});
+    }
+    v.querySelector(".prev").onclick=function(){show(i-1);};
+    v.querySelector(".next").onclick=function(){show(i+1);};
+    v.step=function(d){show(i+d);};
+    show(0);
+  });
+
+  /* left and right arrow keys flip through pictures on an open project page */
+  document.addEventListener("keydown",function(e){
+    var m=location.hash.match(/^#project-(.+)$/); if(!m){return;}
+    var sec=document.getElementById("project-"+m[1]); var v=sec&&sec.querySelector(".viewer");
+    if(v&&v.step){ if(e.key==="ArrowLeft"){v.step(-1);} else if(e.key==="ArrowRight"){v.step(1);} }
+  });
+
+  /* banner picture at the top of the page */
+  (function(){
+    var hero=document.getElementById("home");
+    if(hero&&typeof BANNER==="string"&&BANNER){
+      hero.style.backgroundImage='linear-gradient(var(--hero-overlay),var(--hero-overlay)),url("'+path(BANNER)+'")';
+    }
+  })();
+
+  /* card covers use the first picture of each project */
+  [].slice.call(document.querySelectorAll("[data-project]")).forEach(function(el){
+    PROJECTS.forEach(function(p){
+      if(p.id===el.getAttribute("data-project")&&p.pictures&&p.pictures.length){
+        el.style.backgroundImage=bgi(norm(p.pictures[0]).img);
+      }
+    });
+  });
+})();
+
+/* Highlights the nav link for the section you are currently viewing */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.side a'));
+  var secs=[].slice.call(document.querySelectorAll('header.hero, main section'));
+  function navId(id){
+    if(id.indexOf('project-')===0) return 'projects';
+    if(id==='summary') return 'home';
+    return id;
+  }
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id=navId(e.target.id);
+        links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id);});
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+})();
+</script>
+</body>
+</html>
