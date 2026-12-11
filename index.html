@@ -136,6 +136,9 @@ body:has(.detail:target) main > section{display:none}
 .contact a.link{font:500 1.15rem var(--head);display:block;margin:.4rem auto;text-decoration:none;border-bottom:2px solid transparent;width:max-content}
 .contact a.link:hover{border-color:var(--accent)}
 footer{text-align:center;padding:2rem 1.5rem 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.more-projects{grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.detail .card h3{font-size:1.1rem;margin:.9rem 0 .25rem}
+.detail .card .thumb{margin:0}
 @media (max-width:700px){
   .cols,.gallery{grid-template-columns:1fr}
   h2{font-size:2rem}
@@ -258,7 +261,7 @@ footer{text-align:center;padding:2rem 1.5rem 3rem;color:var(--muted);font-size:.
        These pages are built automatically from the PROJECTS list in the script at the bottom of this file.
        Edit that list to add pictures, text and documentation links. -->
   <div id="project-pages"></div>
-  
+
   <!-- ================= SKILLS ================= EDIT: change the lists below -->
   <section id="skills">
     <div class="inner">
@@ -369,8 +372,8 @@ var PROJECTS=[
     pictures:[
       {img:"ferrofluid.jpg",   caption:"Section view of the test rig in OnShape"},
       {img:"ferrofluid-1.jpg", caption:"Section view of the finalized bearing design"},
-      {img:"ferrofluid-2.jpg", caption:"Bearing drawing"},
-      {img:"ferrofluid-3.jpg", caption:"ISEF poster"}
+      {img:"ferrofluid-2.jpg", caption:"ISEF Poster"},
+      {img:"ferrofluid-3.jpg", caption:""}
     ],
     docs:[
       {label:"Project Abstract", url:"https://abstracts.societyforscience.org/Home/FullAbstract?Category=Any%20Category&FinalistLastName=park&IsGetAllAbstracts=True&FairCountry=Any%20Country&FairState=Any%20State&KeywordOrPhrase=ferrofluid&SelectedIsefYears%5B0%5D=0&projectId=28581"},
@@ -386,12 +389,12 @@ var PROJECTS=[
     overview:[
       "Designed discreet hearing aids in glasses that warn the wearer of any potentially dangerous noises nearby."
     ],
-    sections:[],
+    sections:["This was my first time attending ISEF with a project like this, and I was quite underprepared. I went in with my partner, and though we didn't win anything, I learned quite a bit.",
+      "We desgined and 3D printed "
+    ],
     pictures:[
       {img:"hearing-aid.jpg",   caption:"CAD Model of Glasses"},
-      {img:"hearing-aid-1.jpg", caption:"ISEF Poster"},
-      {img:"hearing-aid-2.jpg", caption:""},
-      {img:"hearing-aid-3.jpg", caption:""}
+      {img:"hearing-aid-1.jpg", caption:"ISEF Poster"}
     ],
     docs:[
       {label:"Project Abstract", url:"https://abstracts.societyforscience.org/Home/FullAbstract?Category=Any%20Category&FinalistLastName=park&IsGetAllAbstracts=True&FairCountry=Any%20Country&FairState=Any%20State&KeywordOrPhrase=glasses&SelectedIsefYears%5B0%5D=0&projectId=27377"}
@@ -406,7 +409,11 @@ var PROJECTS=[
     overview:[
       "Wrote every autonomous routine, machined about half of the custom parts in 2026, and committed over 30,000 lines of code (lifetime)."
     ],
-    sections:[],
+    sections:["The majority of my work began with the 2025 and 2026 bots, which was when I dedicated a large portion of my time to the team.", 
+      "However, even before then, I was doing important work for the team. In 2024, I was in charge of creating all the system diagrams for judging, which included seperate flowcharts for the pneumatics, electrical, and CANbus systems.",
+      "A lot of my work on the 2025 robot was code and assembly work. Being in charge of the autonomous routinues, I created my own naming convention which I helped carry over into the next year, as well as making slides to help the strategy subteam.",
+      "In the summer leading up to my final season, I made introductory slides for the controls subteams, as well as helping with mechanical and callout slides. In this final season, I was in charge of coding a large portion of robot, as well as being in the machine shop. Over half of all parts that needed machined on lathes and mills were made by me, using drawings I made."
+    ],
     pictures:[
       {img:"frc.jpg",   caption:"2026 Robot, Delta"},
       {img:"frc-1.jpg", caption:"2025 Robot, Trilobyte"},
@@ -471,7 +478,16 @@ var PROJECTS=[
       h+='</ul>';
     }
     if(p.tools){h+='<p class="muted">Tools: '+esc(p.tools)+'</p>';}
-    h+='<a class="back" href="#projects" style="margin-top:2rem">Back to projects</a></div></section>';
+    /* bottom of the page: cards for the other projects, so you can jump between projects */
+    var others=PROJECTS.filter(function(q){return q.id!==p.id;});
+    if(others.length){
+      h+='<h3>More projects</h3><div class="gallery more-projects">';
+      others.forEach(function(q){
+        h+='<a class="card" href="#project-'+q.id+'"><div class="thumb" role="img" aria-label="'+esc(q.title)+'" data-project="'+q.id+'"></div><h3>'+esc(q.title)+'</h3><p class="muted">'+esc(q.meta)+'</p><span class="more">View project</span></a>';
+      });
+      h+='</div>';
+    }
+    h+='</div></section>';
     out+=h;
   });
   document.getElementById("project-pages").innerHTML=out;
